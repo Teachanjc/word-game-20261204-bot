@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordthread — weave words from the thread</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <div>
+      <h1>WORDTHREAD</h1>
+      <p class="tagline">Weave words from the thread — left to right, never back.</p>
+    </div>
+    <button id="howto-btn" class="ghost-btn" type="button">How to play</button>
+  </header>
+
+  <section class="stats" aria-label="Score and time">
+    <div class="stat"><span class="stat-label">Score</span><span class="stat-value"><span id="score">0</span><span class="stat-target"> / <span id="target">120</span></span></span></div>
+    <div class="stat"><span class="stat-label">Time left</span><span class="stat-value" id="time">90s</span></div>
+    <div class="stat"><span class="stat-label">Streak</span><span class="stat-value" id="streak">x0</span></div>
+  </section>
+  <div class="time-track"><div id="time-bar" class="time-bar"></div></div>
+
+  <section class="board" aria-label="Letter thread">
+    <p class="board-label">THE THREAD — pick letters in order, left to right</p>
+    <div id="thread" class="thread"></div>
+    <p class="board-hint">★ gold tile doubles a word &nbsp;·&nbsp; fresh tiles slide in after every word</p>
+  </section>
+
+  <section class="play-line">
+    <div class="word-box">
+      <span class="word-label">YOUR WORD</span>
+      <span id="current-word" class="current-word">—</span>
+      <span id="word-preview" class="word-preview">pick letters left to right</span>
+    </div>
+    <div class="actions">
+      <button id="submit-btn" class="primary-btn" type="button">Submit word ⏎</button>
+      <button id="clear-btn" class="ghost-btn" type="button">Clear ⎋</button>
+    </div>
+  </section>
+
+  <p id="feedback" class="feedback info">Pick letters left to right along the thread, then press Enter.</p>
+
+  <section class="found" aria-label="Words found">
+    <h2>Words you wove</h2>
+    <ul id="found-list"></ul>
+  </section>
+
+  <footer class="foot">Keyboard: type a letter to pick it · Enter submits · Backspace undoes · Esc clears. Mouse: click tiles in order.</footer>
+</main>
+
+<div id="howto-overlay" class="overlay">
+  <div class="card">
+    <h2>How to play Wordthread</h2>
+    <p class="card-sub">A word game with one twist: <strong>you can only read the thread forwards.</strong></p>
+    <ol class="rules">
+      <li><strong>The thread is 14 letters.</strong> Pick letters in order, left to right. You may skip letters, but you can never go back.</li>
+      <li><strong>Make a real word</strong> of 3 or more letters, then press Enter or Submit. Used letters vanish and fresh ones weave in.</li>
+      <li><strong>Every thread hides a word.</strong> The letters always contain at least one real word — find it, then find the next one.</li>
+      <li><strong>Gold tile doubles a word.</strong> Weave the ★ letter into your word and its points double.</li>
+      <li><strong>Streaks pay.</strong> Each valid word in a row without a miss adds +3 per streak step.</li>
+      <li><strong>90 seconds, 120 points.</strong> Beat the target before the thread runs out of time.</li>
+    </ol>
+    <p class="controls"><strong>Controls:</strong> click tiles or type letters · Enter = submit · Backspace = undo a letter · Esc = clear</p>
+    <button id="start-btn" class="primary-btn big" type="button">Start weaving</button>
+  </div>
+</div>
+
+<div id="end-overlay" class="overlay hidden">
+  <div class="card">
+    <h2 id="end-title">Time up!</h2>
+    <p id="end-line" class="card-sub"></p>
+    <p id="end-best" class="end-stat"></p>
+    <p id="end-count" class="end-stat"></p>
+    <button id="again-btn" class="primary-btn big" type="button">Weave again</button>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
